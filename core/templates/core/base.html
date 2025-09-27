@@ -1,70 +1,202 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
     <title>{% block title %}CareJetty{% endblock %}</title>
-</head>
-<body class="bg-white text-gray-800">
+  </head>
+  <body class="bg-white text-gray-800 flex flex-col min-h-screen">
+    <!-- ===== NAVBAR ===== -->
+    <nav
+      class="bg-white/90 backdrop-blur border-b border-gray-100 sticky top-0 z-50"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a href="{% url 'core:home' %}" class="flex items-center gap-2">
+            <img
+              src="{% static 'img/logo-mark.svg' %}"
+              alt="CareJetty"
+              class="h-8 w-8"
+              onerror="this.style.display='none'"
+            />
+            <span class="text-2xl font-bold text-teal-600">CareJetty</span>
+          </a>
 
-    <!-- Navbar -->
-    <nav class="bg-white shadow-md py-4 px-8 flex justify-between items-center">
-        <a href="{% url 'core:home' %}" class="text-2xl font-bold text-teal-600">CareJetty</a>
-        <div class="space-x-6">
-            <a href="{% url 'core:home' %}" class="text-gray-700 hover:text-teal-600 font-semibold">Home</a>
-            <a href="{% url 'blog:list' %}" class="text-gray-700 hover:text-teal-600 font-semibold">Blog</a>
-            <a href="{% url 'core:about' %}" class="text-gray-700 hover:text-teal-600 font-semibold">About</a>
-            <a href="{% url 'core:contact' %}" class="text-gray-700 hover:text-teal-600 font-semibold">Contact</a>
+          <!-- Links (desktop) -->
+          <div class="hidden md:flex items-center gap-8">
+            <a
+              href="{% url 'core:home' %}"
+              class="text-gray-700 hover:text-teal-600 font-medium"
+              >Home</a
+            >
+            <a
+              href="{% url 'blog:list' %}"
+              class="text-gray-700 hover:text-teal-600 font-medium"
+              >Blog</a
+            >
+            <a
+              href="{% url 'core:about' %}"
+              class="text-gray-700 hover:text-teal-600 font-medium"
+              >About</a
+            >
+            <a
+              href="{% url 'core:contact' %}"
+              class="text-gray-700 hover:text-teal-600 font-medium"
+              >Contact</a
+            >
+            <a
+              href="{% url 'core:faq' %}"
+              class="text-gray-700 hover:text-teal-600 font-medium"
+              >FAQ</a
+            >
+          </div>
+
+          <!-- Mobile toggle -->
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-btn"
+              class="text-gray-700 hover:text-teal-600 focus:outline-none"
+            >
+              <!-- Heroicon menu -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-7 w-7"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-gray-100 bg-white"
+      >
+        <div class="px-6 py-4 space-y-2">
+          <a
+            href="{% url 'core:home' %}"
+            class="block text-gray-700 hover:text-teal-600"
+            >Home</a
+          >
+          <a
+            href="{% url 'blog:list' %}"
+            class="block text-gray-700 hover:text-teal-600"
+            >Blog</a
+          >
+          <a
+            href="{% url 'core:about' %}"
+            class="block text-gray-700 hover:text-teal-600"
+            >About</a
+          >
+          <a
+            href="{% url 'core:contact' %}"
+            class="block text-gray-700 hover:text-teal-600"
+            >Contact</a
+          >
+        </div>
+      </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="px-6 py-8">
-        {% block content %}{% endblock %}
-    </main>
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="flex-1">{% block content %}{% endblock %}</main>
 
-    <!-- Footer -->
-    <footer class="bg-blue-600 text-white py-12 px-8 mt-20">
-        <div class="grid md:grid-cols-4 gap-8 mb-8">
-            <!-- CareJetty Info -->
-            <div>
-                <h3 class="text-xl font-semibold mb-4">CareJetty</h3>
-                <p>Connecting care users, providers, and carers in a seamless healthcare ecosystem. Building the future of healthcare one connection at a time.</p>
-            </div>
-
-            <!-- Quick Links -->
-            <div>
-                <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
-                <ul class="space-y-2">
-                    <li><a href="{% url 'core:home' %}" class="hover:underline">Home</a></li>
-                    <li><a href="{% url 'blog:list' %}" class="hover:underline">Blog</a></li>
-                    <li><a href="{% url 'core:about' %}" class="hover:underline">About Us</a></li>
-                    <li><a href="{% url 'core:contact' %}" class="hover:underline">Contact</a></li>
-                    <li><a href="#" class="hover:underline">Privacy Policy</a></li>
-                    <li><a href="#" class="hover:underline">Terms of Service</a></li>
-                </ul>
-            </div>
-
-            <!-- Contact Info -->
-            <div>
-                <h3 class="text-xl font-semibold mb-4">Contact Info</h3>
-                <p>Email: hello@carejetty.com</p>
-                <p>Phone: +1 (234) 567-8900</p>
-                <p>Address: 123 Healthcare Ave, Medical District, City, State 12345</p>
-            </div>
-
-            <!-- Download App -->
-            <div>
-                <h3 class="text-xl font-semibold mb-4">Download Our App</h3>
-                <div class="space-y-2">
-                    <a href="#" class="bg-white text-teal-600 px-4 py-2 rounded-xl inline-block hover:bg-gray-100">App Store</a>
-                    <a href="#" class="bg-white text-teal-600 px-4 py-2 rounded-xl inline-block hover:bg-gray-100">Google Play</a>
-                </div>
-            </div>
+    <!-- ===== FOOTER ===== -->
+    <footer
+      class="bg-gradient-to-br from-teal-700 to-indigo-800 text-white mt-16"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
+        <!-- Brand -->
+        <div>
+          <h3 class="text-xl font-semibold mb-3">CareJetty</h3>
+          <p class="text-gray-200 text-sm leading-relaxed">
+            Connecting care users and carers in one seamless mobile experience.
+            Built to simplify healthcare connections and improve everyday life.
+          </p>
         </div>
-        <p class="text-center text-gray-200 text-sm">&copy; 2024 CareJetty. All rights reserved.</p>
+
+        <!-- Quick links -->
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="{% url 'core:home' %}" class="hover:underline">Home</a>
+            </li>
+            <li>
+              <a href="{% url 'blog:list' %}" class="hover:underline">Blog</a>
+            </li>
+            <li>
+              <a href="{% url 'core:about' %}" class="hover:underline"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a href="{% url 'core:contact' %}" class="hover:underline"
+                >Contact</a
+              >
+            </li>
+            <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            <li><a href="#" class="hover:underline">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Contact</h3>
+          <p class="text-sm">📧 hello@carejetty.com</p>
+          <p class="text-sm">📞 +1 (234) 567-8900</p>
+          <p class="text-sm">🏢 123 Healthcare Ave, City, State 12345</p>
+        </div>
+
+        <!-- Download -->
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Download App</h3>
+          <div class="space-y-3">
+            <a
+              href="#"
+              class="inline-flex items-center justify-center bg-white text-teal-600 px-4 py-2 rounded-xl hover:bg-gray-100 w-full sm:w-auto"
+            >
+              App Store
+            </a>
+            <a
+              href="#"
+              class="inline-flex items-center justify-center bg-white text-teal-600 px-4 py-2 rounded-xl hover:bg-gray-100 w-full sm:w-auto"
+            >
+              Google Play
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/20 py-4">
+        <p class="text-center text-sm text-gray-200">
+          &copy; {{ now|date:"Y" }} CareJetty. All rights reserved.
+        </p>
+      </div>
     </footer>
 
-</body>
+    <!-- Script for mobile nav -->
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          menu.classList.toggle("hidden");
+        });
+      }
+    </script>
+  </body>
 </html>

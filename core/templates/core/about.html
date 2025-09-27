@@ -1,31 +1,133 @@
-{% extends 'core/base.html' %}
+{% extends 'core/base.html' %} {% load static %} {% block title %}About Us —
+CareJetty{% endblock %} {% block content %}
 
-{% block title %}About Us{% endblock %}
-
-{% block content %}
-<div class="mt-12 px-6 py-12 bg-white rounded-xl shadow-md">
-    <h2 class="text-3xl font-bold text-center mb-6">About CareJetty</h2>
-
-    <p class="text-lg text-gray-700 mb-4">
-        CareJetty is a comprehensive healthcare platform connecting care users, providers, and carers in one seamless ecosystem.
+<!-- ===== HERO ===== -->
+<section class="relative overflow-hidden">
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-teal-50 via-white to-indigo-50"
+  ></div>
+  <div class="relative max-w-5xl mx-auto px-6 py-16 text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900">
+      About CareJetty
+    </h1>
+    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+      CareJetty is redefining how people access, provide, and experience care.
+      Our mobile-first platform connects care users and carers in a safe,
+      simple, and efficient way.
     </p>
+  </div>
+</section>
 
-    <h3 class="text-2xl font-semibold mt-6 mb-2">Our Mission</h3>
-    <p class="text-gray-700 mb-4">
-        To make healthcare accessible, convenient, and reliable for everyone.
+<!-- ===== OUR MISSION / VISION ===== -->
+<section class="px-6 py-16 bg-white">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+    <div
+      class="rounded-2xl shadow-sm ring-1 ring-gray-100 bg-gradient-to-br from-white to-teal-50 p-8"
+    >
+      <img
+        src="{% static 'img/icon-mission.svg' %}"
+        alt=""
+        class="h-10 w-10 mb-4"
+        onerror="this.style.display='none'"
+      />
+      <h2 class="text-2xl font-semibold text-gray-900 mb-3">Our Mission</h2>
+      <p class="text-gray-700">
+        To make care accessible, convenient, and reliable for everyone —
+        empowering individuals while supporting the carers who serve them.
+      </p>
+    </div>
+    <div
+      class="rounded-2xl shadow-sm ring-1 ring-gray-100 bg-gradient-to-br from-white to-indigo-50 p-8"
+    >
+      <img
+        src="{% static 'img/icon-vision.svg' %}"
+        alt=""
+        class="h-10 w-10 mb-4"
+        onerror="this.style.display='none'"
+      />
+      <h2 class="text-2xl font-semibold text-gray-900 mb-3">Our Vision</h2>
+      <p class="text-gray-700">
+        To build a connected healthcare ecosystem where care is personalized,
+        efficient, and trusted by all who use it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OUR VALUES ===== -->
+<section
+  class="px-6 py-16 bg-gradient-to-br from-indigo-50 via-white to-teal-50"
+>
+  <div class="max-w-5xl mx-auto text-center">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8">Our Values</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-xl shadow-sm ring-1 ring-gray-100 p-6">
+        <img
+          src="{% static 'img/icon-integrity.svg' %}"
+          alt=""
+          class="h-8 w-8 mx-auto mb-3"
+          onerror="this.style.display='none'"
+        />
+        <h3 class="text-lg font-semibold text-gray-900">Integrity</h3>
+        <p class="mt-2 text-sm text-gray-600">
+          We act with honesty, transparency, and respect.
+        </p>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm ring-1 ring-gray-100 p-6">
+        <img
+          src="{% static 'img/icon-compassion.svg' %}"
+          alt=""
+          class="h-8 w-8 mx-auto mb-3"
+          onerror="this.style.display='none'"
+        />
+        <h3 class="text-lg font-semibold text-gray-900">Compassion</h3>
+        <p class="mt-2 text-sm text-gray-600">
+          We put empathy and care at the heart of what we do.
+        </p>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm ring-1 ring-gray-100 p-6">
+        <img
+          src="{% static 'img/icon-innovation.svg' %}"
+          alt=""
+          class="h-8 w-8 mx-auto mb-3"
+          onerror="this.style.display='none'"
+        />
+        <h3 class="text-lg font-semibold text-gray-900">Innovation</h3>
+        <p class="mt-2 text-sm text-gray-600">
+          We use technology and creativity to improve care delivery.
+        </p>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm ring-1 ring-gray-100 p-6">
+        <img
+          src="{% static 'img/icon-collaboration.svg' %}"
+          alt=""
+          class="h-8 w-8 mx-auto mb-3"
+          onerror="this.style.display='none'"
+        />
+        <h3 class="text-lg font-semibold text-gray-900">Collaboration</h3>
+        <p class="mt-2 text-sm text-gray-600">
+          We work together with carers, families, and communities.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="px-6 py-20 bg-gradient-to-r from-teal-600 to-indigo-600">
+  <div class="max-w-4xl mx-auto text-center text-white">
+    <h2 class="text-3xl font-bold mb-4">Join us on the journey</h2>
+    <p class="mb-6 text-lg text-teal-100">
+      Be the first to experience CareJetty when our mobile app launches.
+      Together, we’re shaping the future of care.
     </p>
+    <a
+      href="{% url 'core:contact' %}"
+      class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium bg-white text-teal-700 hover:bg-gray-100"
+    >
+      Get in touch
+    </a>
+  </div>
+</section>
 
-    <h3 class="text-2xl font-semibold mt-6 mb-2">Our Vision</h3>
-    <p class="text-gray-700 mb-4">
-        To build a connected healthcare ecosystem where care is personalized, efficient, and trusted.
-    </p>
-
-    <h3 class="text-2xl font-semibold mt-6 mb-2">Our Values</h3>
-    <ul class="list-disc list-inside text-gray-700">
-        <li>Integrity</li>
-        <li>Compassion</li>
-        <li>Innovation</li>
-        <li>Collaboration</li>
-    </ul>
-</div>
 {% endblock %}

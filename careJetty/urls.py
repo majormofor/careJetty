@@ -28,5 +28,11 @@ urlpatterns = [
 ]
 
 # Serve media files in development
+# Serve media and static files in development
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+
+#404 hanadler
+handler404 = 'core.views.page_not_found_view'

@@ -1,0 +1,180 @@
+{% extends 'core/base.html' %} {% load static %} {% block title %}FAQ —
+CareJetty{% endblock %} {% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="relative overflow-hidden">
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-teal-50 via-white to-indigo-50"
+  ></div>
+  <div class="relative max-w-4xl mx-auto px-6 py-16 text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900">
+      Frequently Asked Questions
+    </h1>
+    <p class="mt-4 text-lg text-gray-600">
+      Everything you need to know about CareJetty. Can’t find an answer?
+      <a
+        href="{% url 'core:contact' %}"
+        class="text-teal-700 hover:text-teal-800 font-medium"
+        >Contact us</a
+      >.
+    </p>
+  </div>
+</section>
+
+<!-- Small helper style to rotate the chevron when open -->
+<style>
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<!-- ===== FAQ LIST ===== -->
+<section id="faq" class="px-6 py-16">
+  <div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-2xl shadow-sm ring-1 ring-gray-100 p-6 sm:p-8">
+      <!-- Item 1 -->
+      <details class="group border-b border-gray-100 py-4" open>
+        <summary class="flex items-center justify-between cursor-pointer">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+            What is CareJetty?
+          </h3>
+          <svg
+            class="h-5 w-5 text-gray-500 transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-2 text-gray-700">
+          CareJetty connects people who need support with verified carers—making
+          it fast, safe, and simple to arrange care, chat securely, and keep
+          everyone aligned.
+        </div>
+      </details>
+
+      <!-- Item 2 -->
+      <details class="group border-b border-gray-100 py-4">
+        <summary class="flex items-center justify-between cursor-pointer">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+            When will the app launch, and how do I get early access?
+          </h3>
+          <svg
+            class="h-5 w-5 text-gray-500 transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-2 text-gray-700">
+          We’re preparing the first public release. Join the waitlist on the
+          homepage to get early access and updates as soon as we roll out new
+          features.
+        </div>
+      </details>
+
+      <!-- Item 3 -->
+      <details class="group border-b border-gray-100 py-4">
+        <summary class="flex items-center justify-between cursor-pointer">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+            How are carers verified?
+          </h3>
+          <svg
+            class="h-5 w-5 text-gray-500 transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-2 text-gray-700">
+          We review identity and key credentials and maintain safety checks.
+          In-app profiles display verification status so you can book with
+          confidence.
+        </div>
+      </details>
+
+      <!-- Item 4 -->
+      <details class="group border-b border-gray-100 py-4">
+        <summary class="flex items-center justify-between cursor-pointer">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+            How do payments work?
+          </h3>
+          <svg
+            class="h-5 w-5 text-gray-500 transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-2 text-gray-700">
+          Payments are handled securely in-app (launch feature). You’ll be able
+          to see rates up front, track sessions, and receive clear receipts.
+        </div>
+      </details>
+
+      <!-- Item 5 -->
+      <details class="group py-4">
+        <summary class="flex items-center justify-between cursor-pointer">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+            Is my data private and secure?
+          </h3>
+          <svg
+            class="h-5 w-5 text-gray-500 transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-2 text-gray-700">
+          Yes. We use secure messaging, role-based access, and industry best
+          practices to protect personal information. We’ll publish full privacy
+          details at launch.
+        </div>
+      </details>
+    </div>
+
+    <!-- CTA under FAQs -->
+    <div class="mt-8 text-center">
+      <a
+        href="{% url 'core:contact' %}"
+        class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium bg-indigo-600 text-white hover:bg-indigo-700"
+      >
+        Still need help? Contact Support
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
